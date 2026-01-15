@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoes</title>
+    <link rel="stylesheet" href="shoes.css">
+    
+</head>
+<body>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="shoes-script.js"></script>
+   <div class="product-card">
+        <h1>Original Shoes</h1>
+        <p>These are the original shoes that provide comfort and style.</p>
+        <div class="product-pic"></div>
+        <div class="product-colors">
+            <span class="blue active" data-color="#7ed6df" data-pic="url(images/1.png)"></span>
+            <span class="green"  data-color="#badc58" data-pic="url(images/2.png)"></span>
+            <span class="yellow"  data-color="#f9ca24" data-pic="url(images/3.png)"></span>
+            <span class="rose" data-color="#ff7979" data-pic="url(images/4.png)"></span>
+
+        </div>
+        <div class="product-info">
+            <div class="product-price">$90</div>
+            <a href="#" class="product-button">Add to Cart</a>
+        </div>
+   </div>
+   <script>
+$(".product-colors span").click(function(){
+    $(".product-colors span").removeClass("active");
+    $(this).addClass("active");
+
+    const color = $(this).attr("data-color");
+    const pic = $(this).attr("data-pic");
+
+    $("body").css("background", color);
+    $(".product-price").css("color", color);
+    $(".product-button").css("color", color);
+    $(".product-pic").css("background-image", pic);
+});
+</script>
+
+   
+</body>
+</html>
